@@ -4,6 +4,22 @@ Zuul
 Eureka ----------------------------------------------------------
 - DNS처럼 각 서비스, Zuul들의 정보를 등록
 
+pom.xml(maven)
+```xml
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+<dependency>
+	<groupId>org.springframework.cloud</groupId>
+	<artifactId>spring-cloud-starter-eureka</artifactId>
+</dependency>
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+```
+
 Appliction.java
 ```java
 package com.edu.springcloud;
