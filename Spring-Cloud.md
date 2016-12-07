@@ -88,6 +88,17 @@ public class ZuulSimpleFilter extends ZuulFilter {
 }
 ```
 
+appliction.properties
+```properties
+zuul.routes.books.url=http://10.67.72.76:8080
+zuul.routes.images.url=http://10.67.16.49:9001
+server.port=9001
+```
+
+
+
+
+
 
 Eureka ----------------------------------------------------------
 - DNS처럼 각 서비스, Zuul들의 정보를 등록
