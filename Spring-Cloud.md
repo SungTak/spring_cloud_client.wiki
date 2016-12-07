@@ -1,5 +1,93 @@
-Zuul 
+Zuul -----------------------------------------------------------
 - Gate Way의 역할, 사용자 요청을 먼저 받음
+
+pom.xml
+```xml
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-starter</artifactId>
+</dependency>
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+<dependency>
+	<groupId>org.springframework.cloud</groupId>
+	<artifactId>spring-cloud-starter-zuul</artifactId>
+	<version>1.2.3.RELEASE</version>
+</dependency>
+```
+
+Appliction.java
+```java
+package com.edu.springcloud.client2;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.netflix.zuul.EnableZuulProxy;
+
+/**
+ * Zuul은 오픈 서버, 입구(게이트웨이)
+ * 설정의 라우터는 내부 서버, 접근 불가(가정)
+ * 라우터의 이름이 books -> books/read
+ * 
+ * @author SungTak
+ *
+ */
+@EnableZuulProxy // zuul의 핵심 설정
+@SpringBootApplication
+public class EduSpringClient2Application {
+
+	public static void main(String[] args) {
+		SpringApplication.run(EduSpringClient2Application.class, args);
+	}
+}
+```
+
+Filter.java
+```java
+package com.edu.springcloud.client2;
+
+import javax.servlet.http.HttpServletRequest;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+import com.netflix.zuul.ZuulFilter;
+import com.netflix.zuul.context.RequestContext;
+
+@Component
+public class ZuulSimpleFilter extends ZuulFilter {
+	private static Logger log = LoggerFactory.getLogger(ZuulSimpleFilter.class);
+
+	@Override
+	public Object run() {
+		RequestContext ctx = RequestContext.getCurrentContext();
+		HttpServletRequest request = ctx.getRequest();
+
+		log.info(String.format("%s request to %s", request.getMethod(), request.getRequestURL().toString()));
+		return null;
+	}
+
+	@Override
+	public boolean shouldFilter() {
+		return true;
+	}
+
+	@Override
+	public int filterOrder() {
+		return 1;
+	}
+
+	@Override
+	public String filterType() {
+		return "pre";
+	}
+
+}
+```
+
 
 Eureka ----------------------------------------------------------
 - DNS처럼 각 서비스, Zuul들의 정보를 등록
